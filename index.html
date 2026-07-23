@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAD TECH | نموذج تحويل عميل</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; margin: 0; padding: 20px; }
+        .form-container { max-width: 650px; background: white; margin: 0 auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 8px solid #0056b3; }
+        h1 { color: #0056b3; text-align: center; font-size: 24px; margin-bottom: 5px; }
+        .intro { background: #e7f3ff; padding: 15px; border-radius: 8px; font-size: 14px; line-height: 1.6; color: #1c1e21; margin-bottom: 25px; }
+        .warning { color: #d93025; font-weight: bold; margin-top: 10px; display: block; }
+        .section-title { background: #f8f9fa; padding: 10px; border-right: 4px solid #0056b3; font-weight: bold; color: #333; margin: 25px 0 15px 0; font-size: 16px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; color: #444; font-size: 14px; }
+        label span { color: red; }
+        input[type="text"], input[type="tel"], select, textarea, input[type="file"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        .checkbox-group, .radio-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 5px; }
+        .checkbox-item, .radio-item { display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+        .submit-btn { width: 100%; background: #0056b3; color: white; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 25px; transition: background 0.3s; }
+        .submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+        .success-msg { display: none; background: #e6f4ea; border: 1px solid #137333; color: #137333; padding: 20px; border-radius: 8px; text-align: center; margin-top: 20px; }
+        .error-text { color: red; font-size: 14px; font-weight: bold; margin-top: 8px; display: none; background: #ffebee; padding: 8px; border-radius: 4px; border: 1px solid #ffcdd2; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1>📋 DAD TECH | نموذج تحويل عميل 💙</h1>
+    
+    <div class="intro">
+        يرجى تسجيل بيانات العميل فور إبداء رغبته في الشراء، حتى يتم حفظ حقك في العمولة ويبدأ فريق DAD TECH في متابعة العميل.
+        <span class="warning">⚠️ لن يتم احتساب أي عمولة على عميل غير مسجل من خلال هذا النموذج أو غير موثق لدى الإدارة.</span>
+    </div>
+
+    <!-- تم إضافة معرف فريد لاستمارة الإرسال -->
+    <form id="clientForm">
+        <!-- القسم الأول -->
+        <div class="section-title">👤 القسم الأول: بيانات الشريك</div>
+        <div class="form-group">
+            <label>كود الشريك <span>*</span></label>
+            <input type="text" name="partnerCode" required placeholder="مثال DTP-0007">
+            <div id="partnerError" class="error-text"></div>
+        </div>
+
+        <!-- القسم الثاني -->
+        <div class="section-title">📞 القسم الثاني: بيانات العميل</div>
+        <div class="form-group">
+            <label>اسم العميل <span>*</span></label>
+            <input type="text" name="clientName" required>
+        </div>
+        <div class="form-group">
+            <label>رقم الموبايل <span>*</span></label>
+            <input type="tel" name="clientPhone" required placeholder="01XXXXXXXXX">
+        </div>
+        <div class="form-group">
+            <label>المحافظة <span>*</span></label>
+            <select name="governorate" required>
+                <option value="">اختر المحافظة...</option>
+                <option value="القاهرة">القاهرة</option>
+                <option value="الجيزة">الجيزة</option>
+                <option value="الإسكندرية">الإسكندرية</option>
+                <option value="الدقهلية">الدقهلية</option>
+                <option value="الشرقية">الشرقية</option>
+                <option value="الغربية">الغربية</option>
+                <option value="أخرى">محافظة أخرى</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>المدينة</label>
+            <input type="text" name="city">
+        </div>
+
+        <!-- القسم الثالث -->
+        <div class="section-title">💻 القسم الثالث: بيانات الطلب</div>
+        <div class="form-group">
+            <label>الجهاز المطلوب <span>*</span></label>
+            <input type="text" name="device" required placeholder="مثال Dell Latitude 5420">
+        </div>
+        <div class="form-group">
+            <label>الميزانية</label>
+            <select name="budget">
+                <option value="غير محددة">اختر الميزانية...</option>
+                <option value="أقل من 10000">أقل من 10000</option>
+                <option value="10000 - 15000">10000 - 15000</option>
+                <option value="15000 - 20000">15000 - 20000</option>
+                <option value="20000 - 30000">20000 - 30000</option>
+                <option value="أكثر من 30000">أكثر من 30000</option>
+                <option value="غير محددة">غير محددة</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>استخدام الجهاز</label>
+            <div class="checkbox-group">
+                <label class="checkbox-item"><input type="checkbox" class="use-cb" value="دراسة"> دراسة</label>
+                <label class="checkbox-item"><input type="checkbox" class="use-cb" value="شغل"> شغل</label>
+                <label class="checkbox-item"><input type="checkbox" class="use-cb" value="برمجة"> برمجة</label>
+                <label class="checkbox-item"><input type="checkbox" class="use-cb" value="تصميم"> تصميم</label>
+                <label class="checkbox-item"><input type="checkbox" class="use-cb" value="مونتاج"> مونتاج</label>
+                <label class="checkbox-item"><input type="checkbox" class="use-cb" value="ألعاب"> ألعاب</label>
+                <label class="checkbox-item"><input type="checkbox" class="use-cb" value="استخدام شخصى"> استخدام شخصى</label>
+                <label class="checkbox-item"><input type="checkbox" class="use-cb" value="أخرى"> أخرى</label>
+            </div>
+        </div>
+
+        <!-- القسم الرابع -->
+        <div class="section-title">📌 القسم الرابع: حالة العميل</div>
+        <div class="form-group">
+            <label>العميل حاليا <span>*</span></label>
+            <div class="radio-group">
+                <label class="radio-item"><input type="radio" name="clientStatus" required value="جاهز للشراء"> جاهز للشراء</label>
+                <label class="radio-item"><input type="radio" name="clientStatus" value="يحتاج استفسارات"> يحتاج استفسارات</label>
+                <label class="radio-item"><input type="radio" name="clientStatus" value="يقارن بين أكثر من جهاز"> يقارن بين أجهزة</label>
+                <label class="radio-item"><input type="radio" name="clientStatus" value="سيقرر لاحقًا"> سيقرر لاحقًا</label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>طريقة التواصل المفضلة</label>
+            <div class="checkbox-group">
+                <label class="checkbox-item"><input type="checkbox" class="contact-cb" value="اتصال"> اتصال</label>
+                <label class="checkbox-item"><input type="checkbox" class="contact-cb" value="واتساب"> واتساب</label>
+                <label class="checkbox-item"><input type="checkbox" class="contact-cb" value="أى وسيلة"> أى وسيلة</label>
+            </div>
+        </div>
+
+        <!-- القسم الخامس -->
+        <div class="section-title">📸 القسم الخامس: إثبات العميل</div>
+        <div class="form-group">
+            <label>إرفاق Screenshot للمحادثة <span style="color:#666; font-weight:normal;">(اختياري ولكن يفضل)</span></label>
+            <input type="file" name="screenshot" accept="image/*">
+        </div>
+
+        <!-- القسم السادس -->
+        <div class="section-title">📝 القسم السادس: ملاحظات</div>
+        <div class="form-group">
+            <label>ملاحظات إضافية</label>
+            <textarea name="notes" rows="3" placeholder="مثال: يريد الدفع عند الاستلام..."></textarea>
+        </div>
+
+        <!-- القسم السابع -->
+        <div class="section-title">✅ القسم السابع: إقرار</div>
+        <div class="form-group">
+            <label class="checkbox-item" style="font-weight: normal;">
+                <input type="checkbox" required> 
+                أؤكد أن هذا العميل تواصل معي شخصيًا ولم يتم تحويله إلى DAD TECH من خلالي من قبل. <span>*</span>
+            </label>
+        </div>
+
+        <button type="submit" id="submitBtn" class="submit-btn">🚀 تسجيل العميل</button>
+    </form>
+
+    <div class="success-msg" id="successMessage">
+        <h2>✅ تم تسجيل العميل بنجاح شريكنّا العزيز</h2>
+        <p>مرحباً بك: <strong id="resPartnerName" style="color: #0056b3;"></strong></p>
+        <p>تم حفظ العملية وإصدار الرقم المرجعي التالي: <strong id="resOrderId" style="color: #d93025;"></strong></p>
+        <p>تم إرسال بيانات العميل إلى فريق DAD TECH بنجاح. سيتم التواصل معه فى أقرب وقت، وسيتم تحديث حالة الطلب من قبل الإدارة.</p>
+    </div>
+</div>
+
+<script>
+    document.getElementById('clientForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        // 🛑 ضع رابط الـ Web App الخاص بك هنا بدلاً من النص الأسفل
+        const scriptURL = 'ضع_رابط_السكربت_هنا'; 
+        
+        const submitBtn = document.getElementById('submitBtn');
+        const errorDiv = document.getElementById('partnerError');
+        
+        // تعطيل الزر مؤقتاً لمنع التكرار
+        submitBtn.disabled = true;
+        submitBtn.innerText = 'جاري التحقق من كود الشريك وحفظ البيانات...';
+        errorDiv.style.display = 'none';
+
+        // تجميع الـ Checkboxes وتحويلها إلى نص واحد يفصل بينه فاصلة
+        const uses = Array.from(document.querySelectorAll('.use-cb:checked')).map(cb => cb.value).join(', ');
+<script>
+    document.getElementById('clientForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // 🛑 ضع رابط الـ Web App الخاص بك هنا
+        const scriptURL = 'ضع_رابط_السكربت_هنا'; 
+        
+        const btn = document.getElementById('submitBtn');
+        const err = document.getElementById('partnerError');
+        
+        btn.disabled = true;
+        btn.innerText = 'جاري التحقق والحفظ...';
+        err.style.display = 'none';
+
+        // تجميع عناصر الـ Checkboxes
+        const getCB = (cls) => Array.from(document.querySelectorAll(cls)).map(c => c.value).join(', ');
+        
+        const params = new URLSearchParams(new FormData(this));
+        params.append('uses', getCB('.use-cb:checked'));
+        params.append('contactMethod', getCB('.contact-cb:checked'));
+
+        fetch(scriptURL, {
+            method: 'POST',
+            body: params,
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.result === 'success') {
+                document.getElementById('clientForm').style.display = 'none';
+                document.getElementById('resPartnerName').innerText = data.partnerName;
+                document.getElementById('resOrderId').innerText = data.orderId;
+                document.getElementById('successMessage').style.display = 'block';
+            } else {
+                err.innerText = data.message;
+                err.style.display = 'block';
+                btn.disabled = false;
+                btn.innerText = '🚀 تسجيل العميل';
+            }
+        })
+        .catch(() => {
+            err.innerText = '⚠️ خطأ في الاتصال بالخادم. تأكد من نشر السكربت كـ Anyone.';
+            err.style.display = 'block';
+            btn.disabled = false;
+            btn.innerText = '🚀 تسجيل العميل';
+        });
+    });
+</script>
+</body>
+</html>
